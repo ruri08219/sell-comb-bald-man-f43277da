@@ -20,6 +20,7 @@ def main() -> None:
     text = LINE
     assert 1 <= len(text) <= 199, f"entry is {len(text)} chars, gate is 1-199"
     assert text.strip(), "entry must not be only whitespace"
+    assert text == text.strip(), "entry must not start or end with whitespace"
     assert "\n" not in text, "entry must be a single line"
     data = text.encode("utf-8")
     out_path = "/output/entry.txt"
